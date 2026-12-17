@@ -5,28 +5,48 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>פוסטר מדפי A4</title>
 <meta name="description" content="מעלים תמונה, בוחרים רשת דפי A4 וחפיפה, ומורידים PDF אחד ללא שוליים להדפסת פוסטר במדפסת ביתית.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D5845'/%3E%3Crect x='6' y='5' width='9' height='12' fill='%23fff'/%3E%3Crect x='17' y='5' width='9' height='12' fill='%23fff'/%3E%3Crect x='6' y='15' width='9' height='12' fill='%23fff' opacity='.85'/%3E%3Crect x='17' y='15' width='9' height='12' fill='%23fff' opacity='.85'/%3E%3Crect x='6' y='15' width='20' height='2' fill='%23C4006A'/%3E%3Crect x='15' y='5' width='2' height='22' fill='%23C4006A'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#F2F4F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1117" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A4 Poster">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A4 Poster · פוסטר מדפי A4">
+<meta property="og:description" content="מעלים תמונה, בוחרים כמה דפי A4 לרוחב ולגובה, ומורידים PDF אחד בלי שוליים להדפסת פוסטר בבית.">
+<meta property="og:url" content="https://elazarcules.github.io/tools/a4-poster/">
+<meta property="og:image" content="https://elazarcules.github.io/tools/a4-poster/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=Karantina:wght@400;700&display=swap">
 <style>
-/* Layout: controls column at the reading start (right), a green cutting-mat stage beside it that shows the tiled poster to scale */
+/* Layout: controls column at the reading start (right), a navy cutting-mat stage beside it that shows the tiled poster to scale.
+   Palette follows the app icon: navy grid mat, logo pink accent, slate-biased neutrals. */
 :root {
-  --paper: #F1F4F0;
+  --paper: #F2F4F7;
   --surface: #FFFFFF;
-  --ink: #15201A;
-  --muted: #5A695F;
-  --line: #D4DCD5;
-  --mat: #1D5845;
-  --mat-line: rgba(255,255,255,.09);
-  --mat-line-strong: rgba(255,255,255,.22);
-  --mat-ink: rgba(255,255,255,.62);
-  --accent: #C4006A;
+  --ink: #141B25;
+  --muted: #586374;
+  --line: #D5DBE3;
+  --mat: #1F2C3B;
+  --mat-line: rgba(255,255,255,.08);
+  --mat-line-strong: rgba(255,255,255,.2);
+  --mat-ink: rgba(255,255,255,.6);
+  --accent: #D81B5E;
   --accent-ink: #FFFFFF;
-  --accent-soft: rgba(196,0,106,.09);
+  --accent-soft: rgba(216,27,94,.09);
   --good: #1D7449;
   --warn: #9A5A00;
   --bad: #B3261E;
+  --logo-filter: drop-shadow(0 1px 0 rgba(20,27,37,.45)) drop-shadow(0 2px 5px rgba(20,27,37,.18));
   --display: "Karantina", "IBM Plex Sans Hebrew", system-ui, sans-serif;
   --body: "IBM Plex Sans Hebrew", "Rubik", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", "IBM Plex Sans Hebrew", ui-monospace, monospace;
@@ -37,18 +57,20 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0E1411; --surface: #151E19; --ink: #E4EBE6; --muted: #96A69C; --line: #283530;
-    --mat: #164536; --mat-line: rgba(255,255,255,.07); --mat-line-strong: rgba(255,255,255,.18); --mat-ink: rgba(255,255,255,.55);
-    --accent: #FF4D9C; --accent-ink: #1C0712; --accent-soft: rgba(255,77,156,.13);
+    --paper: #0C1117; --surface: #141B24; --ink: #E3E8EF; --muted: #94A0B1; --line: #263140;
+    --mat: #172230; --mat-line: rgba(255,255,255,.07); --mat-line-strong: rgba(255,255,255,.17); --mat-ink: rgba(255,255,255,.55);
+    --accent: #FF4A86; --accent-ink: #1E0610; --accent-soft: rgba(255,74,134,.13);
     --good: #5CC98F; --warn: #F0A43C; --bad: #FF7B71;
+    --logo-filter: none;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0E1411; --surface: #151E19; --ink: #E4EBE6; --muted: #96A69C; --line: #283530;
-  --mat: #164536; --mat-line: rgba(255,255,255,.07); --mat-line-strong: rgba(255,255,255,.18); --mat-ink: rgba(255,255,255,.55);
-  --accent: #FF4D9C; --accent-ink: #1C0712; --accent-soft: rgba(255,77,156,.13);
+  --paper: #0C1117; --surface: #141B24; --ink: #E3E8EF; --muted: #94A0B1; --line: #263140;
+  --mat: #172230; --mat-line: rgba(255,255,255,.07); --mat-line-strong: rgba(255,255,255,.17); --mat-ink: rgba(255,255,255,.55);
+  --accent: #FF4A86; --accent-ink: #1E0610; --accent-soft: rgba(255,74,134,.13);
   --good: #5CC98F; --warn: #F0A43C; --bad: #FF7B71;
+  --logo-filter: none;
   color-scheme: dark;
 }
 
@@ -67,11 +89,14 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 /* Header */
 .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 22px; }
 .brand { display: grid; gap: 6px; min-width: 0; max-width: 60ch; }
-h1 { font-family: var(--display); font-weight: 700; font-size: clamp(48px, 8vw, 80px); line-height: .85; margin: 0; letter-spacing: .01em; text-wrap: balance; }
-h1 bdi { color: var(--accent); }
+h1 { margin: 0; line-height: 0; }
+h1 img { display: block; height: clamp(46px, 7vw, 68px); width: auto; max-width: 100%; filter: var(--logo-filter); }
+.brand { gap: 10px; }
 .brand p { margin: 0; color: var(--muted); }
+.brand p strong { color: var(--ink); font-weight: 600; }
 .upload-cta { display: grid; justify-items: start; gap: 4px; }
 .upload-cta small { color: var(--muted); font-size: 13px; }
+.upload-cta .btn.small { margin-top: 6px; }
 
 /* Buttons */
 .btn {
@@ -190,8 +215,8 @@ select { font: 400 15px var(--body); color: var(--ink); background: var(--surfac
 <div class="app">
   <header class="top">
     <div class="brand">
-      <h1>פוסטר מדפי <bdi>A4</bdi></h1>
-      <p>מעלים תמונה, קובעים כמה דפים לרוחב ולגובה, ומקבלים קובץ PDF אחד בלי שוליים, מוכן להדפסה במדפסת ביתית.</p>
+      <h1><img src="logo.webp" alt="A4 Poster" width="874" height="155"></h1>
+      <p><strong>פוסטר מדפי A4.</strong> מעלים תמונה, קובעים כמה דפים לרוחב ולגובה, ומקבלים קובץ PDF אחד בלי שוליים, מוכן להדפסה במדפסת ביתית.</p>
     </div>
     <div class="upload-cta">
       <label class="btn primary" for="file">
@@ -199,6 +224,10 @@ select { font: 400 15px var(--body); color: var(--ink); background: var(--surfac
         העלאת תמונה
       </label>
       <small>אפשר גם לגרור תמונה לתצוגה או להדביק אותה</small>
+      <button type="button" class="btn small" id="install" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>
+        התקנה כאפליקציה
+      </button>
     </div>
     <input class="sr" type="file" id="file" accept="image/*">
   </header>
@@ -830,6 +859,21 @@ select { font: 400 15px var(--body); color: var(--ink); background: var(--surfac
       busy = false; btn.disabled = false;
     }
   });
+
+  /* ---------- install as an app (PWA) ---------- */
+  let installEvt = null;
+  const installBtn = $('#install');
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; installBtn.hidden = false; });
+  window.addEventListener('appinstalled', () => { installEvt = null; installBtn.hidden = true; });
+  installBtn.addEventListener('click', async () => {
+    if (!installEvt) return;
+    installEvt.prompt();
+    try { await installEvt.userChoice; } catch (e) {}
+    installEvt = null; installBtn.hidden = true;
+  });
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !inViewer) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  }
 
   /* ---------- boot ---------- */
   new ResizeObserver(() => draw()).observe(mat);
