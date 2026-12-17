@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>פוסטר מדפי A4</title>
+<meta name="description" content="מעלים תמונה, בוחרים רשת דפי A4 וחפיפה, ומורידים PDF אחד ללא שוליים להדפסת פוסטר במדפסת ביתית.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D5845'/%3E%3Crect x='6' y='5' width='9' height='12' fill='%23fff'/%3E%3Crect x='17' y='5' width='9' height='12' fill='%23fff'/%3E%3Crect x='6' y='15' width='9' height='12' fill='%23fff' opacity='.85'/%3E%3Crect x='17' y='15' width='9' height='12' fill='%23fff' opacity='.85'/%3E%3Crect x='6' y='15' width='20' height='2' fill='%23C4006A'/%3E%3Crect x='15' y='5' width='2' height='22' fill='%23C4006A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=Karantina:wght@400;700&display=swap">
+<style>
+/* Layout: controls column at the reading start (right), a green cutting-mat stage beside it that shows the tiled poster to scale */
+:root {
+  --paper: #F1F4F0;
+  --surface: #FFFFFF;
+  --ink: #15201A;
+  --muted: #5A695F;
+  --line: #D4DCD5;
+  --mat: #1D5845;
+  --mat-line: rgba(255,255,255,.09);
+  --mat-line-strong: rgba(255,255,255,.22);
+  --mat-ink: rgba(255,255,255,.62);
+  --accent: #C4006A;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(196,0,106,.09);
+  --good: #1D7449;
+  --warn: #9A5A00;
+  --bad: #B3261E;
+  --display: "Karantina", "IBM Plex Sans Hebrew", system-ui, sans-serif;
+  --body: "IBM Plex Sans Hebrew", "Rubik", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "IBM Plex Sans Hebrew", ui-monospace, monospace;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0E1411; --surface: #151E19; --ink: #E4EBE6; --muted: #96A69C; --line: #283530;
+    --mat: #164536; --mat-line: rgba(255,255,255,.07); --mat-line-strong: rgba(255,255,255,.18); --mat-ink: rgba(255,255,255,.55);
+    --accent: #FF4D9C; --accent-ink: #1C0712; --accent-soft: rgba(255,77,156,.13);
+    --good: #5CC98F; --warn: #F0A43C; --bad: #FF7B71;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0E1411; --surface: #151E19; --ink: #E4EBE6; --muted: #96A69C; --line: #283530;
+  --mat: #164536; --mat-line: rgba(255,255,255,.07); --mat-line-strong: rgba(255,255,255,.18); --mat-ink: rgba(255,255,255,.55);
+  --accent: #FF4D9C; --accent-ink: #1C0712; --accent-soft: rgba(255,77,156,.13);
+  --good: #5CC98F; --warn: #F0A43C; --bad: #FF7B71;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.app {
+  max-width: 1260px; margin: 0 auto;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; margin-bottom: 22px; }
+.brand { display: grid; gap: 6px; min-width: 0; max-width: 60ch; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(48px, 8vw, 80px); line-height: .85; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+h1 bdi { color: var(--accent); }
+.brand p { margin: 0; color: var(--muted); }
+.upload-cta { display: grid; justify-items: start; gap: 4px; }
+.upload-cta small { color: var(--muted); font-size: 13px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 500 15px/1 var(--body); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; cursor: pointer;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+.btn:hover { border-color: var(--muted); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.big { width: 100%; padding: 16px; font-size: 17px; }
+.btn.small { padding: 7px 10px; font-size: 14px; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+button:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+/* Main layout */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.stage { display: grid; gap: 12px; min-width: 0; }
+@media (min-width: 920px) {
+  .layout { grid-template-columns: 370px minmax(0, 1fr); grid-template-areas: "panel stage"; align-items: start; }
+  .panel { grid-area: panel; }
+  .stage { grid-area: stage; position: sticky; top: 16px; }
+}
+
+/* Stats */
+.stats { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: flex-end; }
+.stat { display: grid; gap: 0; }
+.stat .k { font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+.stat .v { font-family: var(--display); font-weight: 700; font-size: 44px; line-height: .95; font-variant-numeric: tabular-nums; }
+.stat .v small { font-family: var(--body); font-weight: 500; font-size: 14px; color: var(--muted); margin-inline-start: 4px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 500;
+  padding: 4px 10px; border-radius: 999px; border: 1px solid currentColor; margin-top: 6px; white-space: nowrap;
+}
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.good { color: var(--good); } .pill.warn { color: var(--warn); } .pill.bad { color: var(--bad); }
+.iso { font-family: var(--mono); font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 3px 8px; margin-bottom: 4px; }
+
+/* Mat */
+.mat { position: relative; background: var(--mat); border-radius: 12px; height: min(52vh, 430px); overflow: hidden; }
+@media (min-width: 920px) { .mat { height: min(68vh, 640px); } }
+.mat canvas { display: block; width: 100%; height: 100%; }
+.mat.pannable canvas { cursor: grab; touch-action: none; }
+.mat.pannable canvas:active { cursor: grabbing; }
+.chip {
+  position: absolute; top: 12px; inset-inline-start: 12px; font-size: 12.5px; font-weight: 500;
+  background: rgba(0,0,0,.45); color: #fff; padding: 4px 10px; border-radius: 999px; pointer-events: none;
+}
+.drop {
+  position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 600; color: #fff;
+  background: rgba(0,0,0,.45); border: 3px dashed rgba(255,255,255,.8); border-radius: 12px; pointer-events: none;
+}
+.stage-hint { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+/* Panel */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; display: grid; }
+.group { border: 0; margin: 0; padding: 18px 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.group + .group { border-top: 1px solid var(--line); }
+.group legend { float: right; width: 100%; padding: 0; font-weight: 600; font-size: 13px; letter-spacing: .04em; color: var(--muted); }
+.group legend + * { clear: both; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.row.between { justify-content: space-between; }
+.fields2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.flabel { font-size: 14px; font-weight: 500; }
+.note { margin: 0; font-size: 13.5px; color: var(--muted); }
+.note.warn { color: var(--warn); }
+.fileinfo { display: grid; gap: 2px; min-width: 0; }
+.fileinfo strong { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fileinfo span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.stepper { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; height: 44px; }
+.stepper button { height: 100%; border: 0; background: transparent; color: var(--ink); font: 500 20px/1 var(--mono); cursor: pointer; }
+.stepper button:hover:not(:disabled) { background: var(--accent-soft); }
+.stepper button:disabled { opacity: .3; cursor: not-allowed; }
+.stepper output { text-align: center; font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; }
+.seg button {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: 500 14.5px/1.2 var(--body); padding: 9px 8px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button small { display: block; font-size: 12px; font-weight: 400; opacity: .8; }
+.pg { display: inline-block; border: 1.5px solid currentColor; border-radius: 1.5px; flex: none; }
+.pg.p { width: 11px; height: 15px; } .pg.l { width: 15px; height: 11px; }
+
+.range { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.range input { width: 100%; accent-color: var(--accent); margin: 0; }
+.range output { font-family: var(--mono); font-size: 14px; min-width: 6ch; text-align: end; font-variant-numeric: tabular-nums; }
+select { font: 400 15px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; width: 100%; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+.check span small { display: block; color: var(--muted); font-size: 13px; }
+
+.make { padding: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.progress { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.progress div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.status { margin: 0; font-size: 14px; min-height: 1.5em; }
+.status.good { color: var(--good); } .status.bad { color: var(--bad); } .status.warn { color: var(--warn); }
+.tips { padding: 0 18px 18px; }
+.tips summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 4px 0; }
+.tips ol { margin: 8px 0 0; padding-inline-start: 20px; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.tips b { color: var(--ink); font-weight: 600; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <h1>פוסטר מדפי <bdi>A4</bdi></h1>
+      <p>מעלים תמונה, קובעים כמה דפים לרוחב ולגובה, ומקבלים קובץ PDF אחד בלי שוליים, מוכן להדפסה במדפסת ביתית.</p>
+    </div>
+    <div class="upload-cta">
+      <label class="btn primary" for="file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
+        העלאת תמונה
+      </label>
+      <small>אפשר גם לגרור תמונה לתצוגה או להדביק אותה</small>
+    </div>
+    <input class="sr" type="file" id="file" accept="image/*">
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="תצוגה מקדימה">
+      <div class="stats">
+        <div class="stat"><span class="k">רוחב הפוסטר</span><span class="v"><span id="sW">61.0</span><small>ס״מ</small></span></div>
+        <div class="stat"><span class="k">גובה הפוסטר</span><span class="v"><span id="sH">58.4</span><small>ס״מ</small></span></div>
+        <div class="stat"><span class="k">דפי A4</span><span class="v" id="sN">6</span></div>
+        <div class="stat"><span class="k">חדות בהדפסה</span><span class="pill good" id="sQ">125 DPI</span></div>
+        <span class="iso" id="sIso" hidden>≈ A1</span>
+      </div>
+      <div class="mat" id="mat">
+        <canvas id="preview" tabindex="0" role="img" aria-label="תצוגה מקדימה של הפוסטר"></canvas>
+        <span class="chip" id="sampleChip">תמונת דוגמה</span>
+        <div class="drop" id="drop" hidden>שחררו כדי להעלות</div>
+      </div>
+      <p class="stage-hint" id="stageHint">גררו את התמונה כדי לבחור איזה חלק ממנה ייכנס לפוסטר. הפסים הצבעוניים הם אזורי החפיפה.</p>
+    </section>
+
+    <div class="panel">
+      <fieldset class="group">
+        <legend>התמונה</legend>
+        <div class="row between">
+          <div class="fileinfo"><strong id="fName">תמונת דוגמה</strong><span id="fDims"></span></div>
+          <div class="row">
+            <label class="btn small" for="file">החלפה</label>
+            <button type="button" class="btn small" id="rotate" aria-label="סיבוב התמונה ב-90 מעלות">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>
+              סיבוב
+            </button>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>רשת הדפים</legend>
+        <div class="fields2">
+          <div class="field">
+            <span class="flabel" id="lCols">דפים לרוחב</span>
+            <div class="stepper" role="group" aria-labelledby="lCols">
+              <button type="button" id="colsDec" aria-label="פחות דפים לרוחב">−</button>
+              <output id="cols" aria-live="polite">3</output>
+              <button type="button" id="colsInc" aria-label="יותר דפים לרוחב">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="flabel" id="lRows">דפים לגובה</span>
+            <div class="stepper" role="group" aria-labelledby="lRows">
+              <button type="button" id="rowsDec" aria-label="פחות דפים לגובה">−</button>
+              <output id="rows" aria-live="polite">2</output>
+              <button type="button" id="rowsInc" aria-label="יותר דפים לגובה">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <span class="flabel" id="lOrient">כיוון כל דף</span>
+          <div class="seg" role="group" aria-labelledby="lOrient">
+            <button type="button" id="oP" aria-pressed="true"><i class="pg p"></i>לאורך</button>
+            <button type="button" id="oL" aria-pressed="false"><i class="pg l"></i>לרוחב</button>
+          </div>
+        </div>
+        <div class="row between">
+          <button type="button" class="btn small" id="autofit">התאמת הגובה לתמונה</button>
+          <p class="note">שומר על מספר הדפים לרוחב</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>חפיפה בין דפים</legend>
+        <div class="range">
+          <input type="range" id="overlap" min="0" max="30" step="1" value="10" aria-label="רוחב החפיפה במילימטרים">
+          <output id="overlapOut" class="ltr">10 mm</output>
+        </div>
+        <p class="note" id="overlapNote"></p>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>מיקום התמונה</legend>
+        <div class="seg" role="group" aria-label="אופן מילוי הפוסטר">
+          <button type="button" id="fCover" aria-pressed="true"><span>מילוי<small>חותך את מה שחורג</small></span></button>
+          <button type="button" id="fContain" aria-pressed="false"><span>התאמה<small>כל התמונה, רקע לבן</small></span></button>
+        </div>
+        <div class="field" id="zoomField">
+          <span class="flabel">הגדלה</span>
+          <div class="range">
+            <input type="range" id="zoom" min="100" max="300" step="5" value="100" aria-label="הגדלת התמונה באחוזים">
+            <output id="zoomOut" class="ltr">100%</output>
+          </div>
+        </div>
+        <div class="row between">
+          <p class="note" id="cropNote"></p>
+          <button type="button" class="btn small" id="center">מרכוז</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>קובץ ההדפסה</legend>
+        <div class="field">
+          <label class="flabel" for="quality">רזולוציה</label>
+          <select id="quality">
+            <option value="auto">אוטומטית, לפי התמונה</option>
+            <option value="150">150 DPI, קובץ קל</option>
+            <option value="300">300 DPI, הכי חד</option>
+          </select>
+          <p class="note" id="qualityNote"></p>
+        </div>
+        <label class="check"><input type="checkbox" id="marks"><span>קווי חיתוך והדבקה<small>קו מקווקו דק באמצע כל אזור חפיפה. נעלם בהרכבה.</small></span></label>
+        <label class="check"><input type="checkbox" id="labels"><span>מספור דפים<small>תווית קטנה כמו A1 בפינה התחתונה של כל דף</small></span></label>
+      </fieldset>
+
+      <div class="make">
+        <button type="button" class="btn primary big" id="make">הורדת PDF · 6 דפים</button>
+        <div class="progress" id="progress" hidden><div id="progressBar"></div></div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+
+      <details class="tips" open>
+        <summary>לפני ההדפסה</summary>
+        <ol>
+          <li>בחלון ההדפסה בחרו <b>גודל בפועל</b> או קנה מידה <b>100%</b>, לא "התאם לעמוד".</li>
+          <li>רוב המדפסות הביתיות לא מדפיסות עד הקצה. חפיפה של 10 מ״מ לפחות מכסה את השוליים האלה.</li>
+          <li>הדפים בקובץ מסודרים שורה אחרי שורה, משמאל לימין ומלמעלה למטה. השורה העליונה היא A.</li>
+          <li id="tipMarks">עם קווי חיתוך: חותכים כל דף לאורך הקו בצד שמאל ולמעלה, ומניחים את הקצה החתוך על הקו שבדף השכן.</li>
+        </ol>
+      </details>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const PAGE = { portrait: [210, 297], landscape: [297, 210] };
+  const ISO = [['A0', 841, 1189], ['A1', 594, 841], ['A2', 420, 594], ['A3', 297, 420]];
+  const MAXN = 10;
+
+  const state = { cols: 3, rows: 2, orient: 'portrait', overlap: 10, fit: 'cover', zoom: 1, fx: 0, fy: 0, rot: 0, quality: 'auto', marks: false, labels: false };
+  const SAVED = ['cols', 'rows', 'orient', 'overlap', 'fit', 'quality', 'marks', 'labels'];
+  try {
+    const s = JSON.parse(localStorage.getItem('a4poster.v1') || 'null');
+    if (s) {
+      if (Number.isInteger(s.cols)) state.cols = Math.min(MAXN, Math.max(1, s.cols));
+      if (Number.isInteger(s.rows)) state.rows = Math.min(MAXN, Math.max(1, s.rows));
+      if (s.orient in PAGE) state.orient = s.orient;
+      if (typeof s.overlap === 'number') state.overlap = Math.min(30, Math.max(0, Math.round(s.overlap)));
+      if (s.fit === 'cover' || s.fit === 'contain') state.fit = s.fit;
+      if (['auto', '150', '300'].includes(s.quality)) state.quality = s.quality;
+      state.marks = !!s.marks; state.labels = !!s.labels;
+    }
+  } catch (e) {}
+  function persist() {
+    try { const o = {}; SAVED.forEach((k) => (o[k] = state[k])); localStorage.setItem('a4poster.v1', JSON.stringify(o)); } catch (e) {}
+  }
+
+  let src = null, srcId = 0;
+  let lastBlob = null, lastKey = '';
+
+  /* ---------- geometry (all in millimetres) ---------- */
+  function geo() {
+    const [pw, ph] = PAGE[state.orient];
+    const ov = state.overlap;
+    const W = state.cols * pw - (state.cols - 1) * ov;
+    const H = state.rows * ph - (state.rows - 1) * ov;
+    const iw = src.w, ih = src.h;
+    const rw = state.rot % 2 ? ih : iw, rh = state.rot % 2 ? iw : ih;
+    const cover = state.fit === 'cover';
+    const s = cover ? Math.max(W / rw, H / rh) * state.zoom : Math.min(W / rw, H / rh);
+    const dw = rw * s, dh = rh * s;
+    const slackX = cover ? Math.max(0, (dw - W) / 2) : 0;
+    const slackY = cover ? Math.max(0, (dh - H) / 2) : 0;
+    return { pw, ph, ov, W, H, iw, ih, rw, rh, s, dw, dh, slackX, slackY,
+      cx: W / 2 + state.fx * slackX, cy: H / 2 + state.fy * slackY, dpi: 25.4 / s };
+  }
+  function drawImageMM(ctx, g) {
+    ctx.save();
+    ctx.translate(g.cx, g.cy);
+    ctx.rotate(state.rot * Math.PI / 2);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(src.el, -g.iw * g.s / 2, -g.ih * g.s / 2, g.iw * g.s, g.ih * g.s);
+    ctx.restore();
+  }
+  const rowName = (r) => String.fromCharCode(65 + r);
+  function outDpi(g) {
+    if (state.quality === '150') return 150;
+    if (state.quality === '300') return 300;
+    return Math.min(300, Math.max(150, Math.round(g.dpi / 10) * 10));
+  }
+
+  /* ---------- sample image ---------- */
+  function makeSample() {
+    const w = 3000, h = 2870;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d');
+    const sky = x.createLinearGradient(0, 0, 0, h * .75);
+    sky.addColorStop(0, '#8FCBD0'); sky.addColorStop(.6, '#E8E2C4'); sky.addColorStop(1, '#F6D9AE');
+    x.fillStyle = sky; x.fillRect(0, 0, w, h);
+    const sx = w * .6, sy = h * .43, sr = w * .15;
+    x.fillStyle = '#F08A3C'; x.beginPath(); x.arc(sx, sy, sr, 0, Math.PI * 2); x.fill();
+    x.fillStyle = sky;
+    for (let i = 0; i < 6; i++) { const y = sy + sr * (.1 + i * .16); x.fillRect(sx - sr, y, sr * 2, sr * (.03 + i * .018)); }
+    const layers = [
+      ['#7DB3A4', .50, .05, 1.3, 3.1, .4], ['#4C8C80', .60, .055, 1.1, 2.4, 1.9],
+      ['#2E6668', .70, .05, 1.6, 3.7, 3.1], ['#1E4655', .80, .045, .9, 2.8, .2], ['#132A3A', .90, .035, 1.4, 4.2, 2.6]
+    ];
+    layers.forEach(([col, base, amp, f1, f2, ph]) => {
+      x.fillStyle = col; x.beginPath(); x.moveTo(0, h);
+      for (let px = 0; px <= w; px += 15) {
+        const t = px / w;
+        x.lineTo(px, h * base + h * amp * (Math.sin(t * f1 * Math.PI * 2 + ph) * .65 + Math.sin(t * f2 * Math.PI * 2 + ph * 1.7) * .35));
+      }
+      x.lineTo(w, h); x.closePath(); x.fill();
+    });
+    x.strokeStyle = '#132A3A'; x.lineWidth = 9; x.lineCap = 'round';
+    [[.28, .22, 70], [.34, .26, 52], [.24, .29, 44]].forEach(([bx, by, s]) => {
+      const X = w * bx, Y = h * by; x.beginPath(); x.moveTo(X - s, Y - s * .35); x.quadraticCurveTo(X - s * .4, Y - s * .6, X, Y); x.quadraticCurveTo(X + s * .4, Y - s * .6, X + s, Y - s * .35); x.stroke();
+    });
+    return c;
+  }
+
+  function setSource(el, w, h, name, sample, url) {
+    if (src && src.url) URL.revokeObjectURL(src.url);
+    src = { el, w, h, name, sample, url };
+    srcId++;
+    state.fx = 0; state.fy = 0; state.zoom = 1; state.rot = 0;
+    sync();
+  }
+
+  async function loadFile(file) {
+    if (!file) return;
+    const looksImage = /^image\//.test(file.type) || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(file.name);
+    if (!looksImage) { setStatus('הקובץ שנבחר אינו תמונה. בחרו קובץ JPG, PNG או WEBP.', 'bad'); return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.src = url;
+    try { await img.decode(); }
+    catch (e) { URL.revokeObjectURL(url); setStatus('לא הצלחנו לפתוח את התמונה. אם זה קובץ HEIC מאייפון, המירו אותו ל-JPG ונסו שוב.', 'bad'); return; }
+    setSource(img, img.naturalWidth, img.naturalHeight, file.name, false, url);
+    setStatus('');
+  }
+
+  /* ---------- preview ---------- */
+  const cv = $('#preview'), pctx = cv.getContext('2d');
+  let view = { sc: 1, ox: 0, oy: 0 };
+  const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  function draw() {
+    if (!src) return;
+    const r = cv.getBoundingClientRect();
+    const cw = r.width, ch = r.height;
+    if (!cw || !ch) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const PW = Math.round(cw * dpr), PH = Math.round(ch * dpr);
+    if (cv.width !== PW || cv.height !== PH) { cv.width = PW; cv.height = PH; }
+    const g = geo();
+    const mx = Math.min(g.slackX, g.W * .28), my = Math.min(g.slackY, g.H * .28);
+    const bw = g.W + 2 * mx, bh = g.H + 2 * my;
+    const pad = cw < 520 ? 26 : 40;
+    const sc = Math.min((cw - 2 * pad) / bw, (ch - 2 * pad) / bh);
+    const ox = (cw - g.W * sc) / 2, oy = (ch - g.H * sc) / 2;
+    view = { sc, ox, oy };
+    const ctx = pctx;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.direction = 'ltr';
+    ctx.fillStyle = tok('--mat'); ctx.fillRect(0, 0, cw, ch);
+
+    // cutting-mat grid, origin at the poster's top-left corner, labelled in cm
+    const steps = [10, 20, 50, 100, 200, 500, 1000];
+    const step = steps.find((s) => s * sc >= 9) || 1000;
+    const mmMinX = -ox / sc, mmMaxX = (cw - ox) / sc, mmMinY = -oy / sc, mmMaxY = (ch - oy) / sc;
+    ctx.lineWidth = 1;
+    for (let pass = 0; pass < 2; pass++) {
+      ctx.strokeStyle = pass ? tok('--mat-line-strong') : tok('--mat-line');
+      ctx.beginPath();
+      for (let m = Math.ceil(mmMinX / step) * step; m <= mmMaxX; m += step) {
+        const major = Math.round(m / step) % 5 === 0;
+        if (major !== !!pass) continue;
+        const X = Math.round(ox + m * sc) + .5; ctx.moveTo(X, 0); ctx.lineTo(X, ch);
+      }
+      for (let m = Math.ceil(mmMinY / step) * step; m <= mmMaxY; m += step) {
+        const major = Math.round(m / step) % 5 === 0;
+        if (major !== !!pass) continue;
+        const Y = Math.round(oy + m * sc) + .5; ctx.moveTo(0, Y); ctx.lineTo(cw, Y);
+      }
+      ctx.stroke();
+    }
+    ctx.fillStyle = tok('--mat-ink');
+    ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+    const majorStep = step * 5;
+    if (majorStep * sc >= 30) {
+      for (let m = 0; m <= mmMaxX; m += majorStep) ctx.fillText(String(m / 10), ox + m * sc + 3, 4);
+      for (let m = majorStep; m <= mmMaxY; m += majorStep) ctx.fillText(String(m / 10), 4, oy + m * sc + 3);
+    }
+
+    // poster
+    ctx.save();
+    ctx.translate(ox, oy); ctx.scale(sc, sc);
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.38)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, g.W, g.H);
+    ctx.restore();
+    if (state.fit === 'cover') { ctx.globalAlpha = .3; drawImageMM(ctx, g); ctx.globalAlpha = 1; }
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, g.W, g.H); ctx.clip(); drawImageMM(ctx, g); ctx.restore();
+
+    const accent = tok('--accent');
+    if (g.ov > 0) {
+      ctx.save(); ctx.globalAlpha = .32; ctx.fillStyle = accent;
+      for (let c = 1; c < state.cols; c++) ctx.fillRect(c * (g.pw - g.ov), 0, g.ov, g.H);
+      for (let rr = 1; rr < state.rows; rr++) ctx.fillRect(0, rr * (g.ph - g.ov), g.W, g.ov);
+      ctx.restore();
+    }
+    // page outlines
+    for (const [w, col] of [[3, 'rgba(0,0,0,.30)'], [1.2, 'rgba(255,255,255,.95)']]) {
+      ctx.lineWidth = w / sc; ctx.strokeStyle = col;
+      for (let rr = 0; rr < state.rows; rr++) for (let c = 0; c < state.cols; c++)
+        ctx.strokeRect(c * (g.pw - g.ov), rr * (g.ph - g.ov), g.pw, g.ph);
+    }
+    if (state.marks && g.ov > 0) {
+      ctx.save();
+      ctx.setLineDash([4 / sc, 3 / sc]);
+      ctx.beginPath();
+      for (let c = 1; c < state.cols; c++) { const X = c * (g.pw - g.ov) + g.ov / 2; ctx.moveTo(X, 0); ctx.lineTo(X, g.H); }
+      for (let rr = 1; rr < state.rows; rr++) { const Y = rr * (g.ph - g.ov) + g.ov / 2; ctx.moveTo(0, Y); ctx.lineTo(g.W, Y); }
+      ctx.lineWidth = 3 / sc; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.setLineDash([]); ctx.stroke();
+      ctx.lineWidth = 1.4 / sc; ctx.strokeStyle = accent; ctx.setLineDash([4 / sc, 3 / sc]); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // page labels, in screen space
+    if (g.pw * sc >= 34 && g.ph * sc >= 30) {
+      ctx.font = '500 11px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (let rr = 0; rr < state.rows; rr++) for (let c = 0; c < state.cols; c++) {
+        const X = ox + (c * (g.pw - g.ov) + g.pw / 2) * sc, Y = oy + (rr * (g.ph - g.ov) + g.ph / 2) * sc;
+        const t = rowName(rr) + (c + 1), tw = ctx.measureText(t).width + 12;
+        ctx.fillStyle = 'rgba(0,0,0,.55)';
+        roundRect(ctx, X - tw / 2, Y - 10, tw, 20, 10); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.fillText(t, X, Y + .5);
+      }
+    }
+  }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  /* ---------- UI sync ---------- */
+  function fmtCm(mm) { return (mm / 10).toFixed(1); }
+  function sync() {
+    if (!src) return;
+    const g = geo();
+    const n = state.cols * state.rows;
+    $('#cols').textContent = state.cols; $('#rows').textContent = state.rows;
+    $('#colsDec').disabled = state.cols <= 1; $('#colsInc').disabled = state.cols >= MAXN;
+    $('#rowsDec').disabled = state.rows <= 1; $('#rowsInc').disabled = state.rows >= MAXN;
+    $('#oP').setAttribute('aria-pressed', state.orient === 'portrait');
+    $('#oL').setAttribute('aria-pressed', state.orient === 'landscape');
+    $('#fCover').setAttribute('aria-pressed', state.fit === 'cover');
+    $('#fContain').setAttribute('aria-pressed', state.fit === 'contain');
+    $('#overlap').value = state.overlap; $('#overlapOut').textContent = state.overlap + ' mm';
+    $('#zoom').value = Math.round(state.zoom * 100); $('#zoomOut').textContent = Math.round(state.zoom * 100) + '%';
+    $('#zoomField').hidden = state.fit !== 'cover';
+    const pannable = state.fit === 'cover' && (g.slackX > .5 || g.slackY > .5);
+    $('#mat').classList.toggle('pannable', pannable);
+    $('#center').hidden = !pannable;
+    $('#stageHint').textContent = pannable
+      ? 'גררו את התמונה כדי לבחור איזה חלק ממנה ייכנס לפוסטר. הפסים הצבעוניים הם אזורי החפיפה.'
+      : 'הפסים הצבעוניים הם אזורי החפיפה. כל מלבן לבן הוא דף A4 אחד.';
+    $('#quality').value = state.quality;
+    $('#marks').checked = state.marks; $('#labels').checked = state.labels;
+    $('#tipMarks').hidden = !state.marks;
+
+    // stats
+    $('#sW').textContent = fmtCm(g.W); $('#sH').textContent = fmtCm(g.H); $('#sN').textContent = n;
+    const dpi = Math.round(g.dpi);
+    const q = $('#sQ');
+    q.className = 'pill ' + (dpi >= 120 ? 'good' : dpi >= 70 ? 'warn' : 'bad');
+    q.innerHTML = '<span class="ltr">' + dpi + ' DPI</span> · ' + (dpi >= 120 ? 'חדה' : dpi >= 70 ? 'טובה מרחוק' : 'עלולה להיראות מפוקסלת');
+    const sh = Math.min(g.W, g.H), lg = Math.max(g.W, g.H);
+    const iso = ISO.find(([, a, b]) => Math.abs(sh / a - 1) < .06 && Math.abs(lg / b - 1) < .06);
+    $('#sIso').hidden = !iso; if (iso) $('#sIso').textContent = '≈ ' + iso[0];
+
+    // notes
+    const on = $('#overlapNote');
+    if (state.overlap === 0) { on.textContent = 'בלי חפיפה: מתאים רק למדפסת שמדפיסה עד קצה הדף.'; on.className = 'note warn'; }
+    else if (state.overlap < 8) { on.textContent = 'מכסה שוליים של עד ' + (state.overlap / 2) + ' מ״מ במדפסת. לרוב המדפסות הביתיות זה מעט מדי.'; on.className = 'note warn'; }
+    else { on.textContent = 'מכסה שוליים לא מודפסים של עד ' + (state.overlap / 2) + ' מ״מ בכל צד. הפוסטר קטן ב-' + ((state.cols - 1) * state.overlap / 10).toFixed(1) + ' ס״מ ברוחב בגלל החפיפה.'; on.className = 'note'; }
+    const cn = $('#cropNote');
+    if (state.fit === 'cover') {
+      const lost = Math.round((1 - (g.W * g.H) / (g.dw * g.dh)) * 100);
+      cn.textContent = lost >= 2 ? lost + '% מהתמונה נחתכים' : 'התמונה ממלאה את הפוסטר כמעט בלי חיתוך';
+    } else {
+      const white = Math.round((1 - (g.dw * g.dh) / (g.W * g.H)) * 100);
+      cn.textContent = white >= 2 ? white + '% מהפוסטר יישארו לבנים' : 'התמונה ממלאה את הפוסטר כמעט בלי שוליים';
+    }
+    const od = outDpi(g);
+    $('#qualityNote').textContent = 'כל דף יופק ב-' + od + ' DPI (' + Math.round(g.pw / 25.4 * od) + '×' + Math.round(g.ph / 25.4 * od) + ' פיקסלים).';
+
+    $('#fName').textContent = src.sample ? 'תמונת דוגמה' : src.name;
+    $('#fDims').innerHTML = '<span class="ltr">' + src.w + ' × ' + src.h + '</span> פיקסלים' + (state.rot ? ' · מסובבת ' + (state.rot * 90) + '°' : '');
+    $('#sampleChip').hidden = !src.sample;
+    $('#make').textContent = 'הורדת PDF · ' + n + (n === 1 ? ' דף' : ' דפים');
+    cv.setAttribute('aria-label', 'תצוגה מקדימה: פוסטר ברוחב ' + fmtCm(g.W) + ' ס״מ ובגובה ' + fmtCm(g.H) + ' ס״מ, מ-' + n + ' דפי A4');
+    draw();
+  }
+  function change(fn) { fn(); persist(); sync(); }
+
+  /* ---------- controls ---------- */
+  $('#file').addEventListener('change', (e) => { loadFile(e.target.files[0]); e.target.value = ''; });
+  $('#rotate').addEventListener('click', () => change(() => { state.rot = (state.rot + 1) % 4; state.fx = state.fy = 0; }));
+  $('#colsDec').addEventListener('click', () => change(() => (state.cols = Math.max(1, state.cols - 1))));
+  $('#colsInc').addEventListener('click', () => change(() => (state.cols = Math.min(MAXN, state.cols + 1))));
+  $('#rowsDec').addEventListener('click', () => change(() => (state.rows = Math.max(1, state.rows - 1))));
+  $('#rowsInc').addEventListener('click', () => change(() => (state.rows = Math.min(MAXN, state.rows + 1))));
+  $('#oP').addEventListener('click', () => change(() => (state.orient = 'portrait')));
+  $('#oL').addEventListener('click', () => change(() => (state.orient = 'landscape')));
+  $('#fCover').addEventListener('click', () => change(() => (state.fit = 'cover')));
+  $('#fContain').addEventListener('click', () => change(() => (state.fit = 'contain')));
+  $('#overlap').addEventListener('input', (e) => change(() => (state.overlap = +e.target.value)));
+  $('#zoom').addEventListener('input', (e) => change(() => (state.zoom = +e.target.value / 100)));
+  $('#center').addEventListener('click', () => change(() => { state.fx = 0; state.fy = 0; }));
+  $('#quality').addEventListener('change', (e) => change(() => (state.quality = e.target.value)));
+  $('#marks').addEventListener('change', (e) => change(() => (state.marks = e.target.checked)));
+  $('#labels').addEventListener('change', (e) => change(() => (state.labels = e.target.checked)));
+  $('#autofit').addEventListener('click', () => change(() => {
+    const rw = state.rot % 2 ? src.h : src.w, rh = state.rot % 2 ? src.w : src.h, ia = rw / rh;
+    let best = null;
+    for (const o of ['portrait', 'landscape']) for (let r = 1; r <= MAXN; r++) {
+      const [pw, ph] = PAGE[o];
+      const W = state.cols * pw - (state.cols - 1) * state.overlap, H = r * ph - (r - 1) * state.overlap;
+      const d = Math.abs(Math.log(W / H / ia)) + (o === state.orient ? 0 : 1e-6);
+      if (!best || d < best.d) best = { o, r, d };
+    }
+    state.orient = best.o; state.rows = best.r; state.fx = state.fy = 0;
+  }));
+
+  // drag to pan
+  let drag = null;
+  cv.addEventListener('pointerdown', (e) => {
+    if (!src || state.fit !== 'cover') return;
+    const g = geo(); if (g.slackX <= .5 && g.slackY <= .5) return;
+    drag = { x: e.clientX, y: e.clientY, fx: state.fx, fy: state.fy, g };
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const { g } = drag;
+    const dx = (e.clientX - drag.x) / view.sc, dy = (e.clientY - drag.y) / view.sc;
+    state.fx = g.slackX > .5 ? clamp(drag.fx + dx / g.slackX, -1, 1) : 0;
+    state.fy = g.slackY > .5 ? clamp(drag.fy + dy / g.slackY, -1, 1) : 0;
+    draw();
+  });
+  const endDrag = () => { drag = null; };
+  cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+  cv.addEventListener('keydown', (e) => {
+    if (!src || state.fit !== 'cover') return;
+    const k = { ArrowLeft: [-.08, 0], ArrowRight: [.08, 0], ArrowUp: [0, -.08], ArrowDown: [0, .08] }[e.key];
+    if (!k) return;
+    e.preventDefault();
+    state.fx = clamp(state.fx + k[0], -1, 1); state.fy = clamp(state.fy + k[1], -1, 1); draw();
+  });
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+
+  // drop & paste
+  const mat = $('#mat'), drop = $('#drop');
+  ['dragenter', 'dragover'].forEach((t) => mat.addEventListener(t, (e) => { e.preventDefault(); drop.hidden = false; }));
+  ['dragleave', 'dragend'].forEach((t) => mat.addEventListener(t, (e) => { if (!mat.contains(e.relatedTarget)) drop.hidden = true; }));
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => { e.preventDefault(); drop.hidden = true; if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+  document.addEventListener('paste', (e) => {
+    const f = [...(e.clipboardData ? e.clipboardData.files : [])].find((x) => /^image\//.test(x.type));
+    if (f) loadFile(f);
+  });
+
+  /* ---------- PDF ---------- */
+  function drawMarks(ctx, g, r, c) {
+    if (g.ov <= 0) return;
+    const L = [];
+    if (c > 0) L.push([g.ov / 2, 0, g.ov / 2, g.ph]);
+    if (c < state.cols - 1) L.push([g.pw - g.ov / 2, 0, g.pw - g.ov / 2, g.ph]);
+    if (r > 0) L.push([0, g.ov / 2, g.pw, g.ov / 2]);
+    if (r < state.rows - 1) L.push([0, g.ph - g.ov / 2, g.pw, g.ph - g.ov / 2]);
+    ctx.save();
+    ctx.beginPath(); L.forEach(([a, b, c2, d]) => { ctx.moveTo(a, b); ctx.lineTo(c2, d); });
+    ctx.lineWidth = .7; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke();
+    ctx.lineWidth = .3; ctx.strokeStyle = '#000000'; ctx.setLineDash([2, 1.5]); ctx.stroke();
+    ctx.restore();
+  }
+  function drawLabel(ctx, g, r, c) {
+    const t = rowName(r) + (c + 1) + '  ' + state.cols + '×' + state.rows;
+    ctx.save();
+    ctx.direction = 'ltr';
+    ctx.font = '500 2.8px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+    const w = ctx.measureText(t).width;
+    const x = g.pw - 7, y = g.ph - 7;
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    roundRect(ctx, x - w - 1.5, y - 3, w + 3, 4.2, 1); ctx.fill();
+    ctx.fillStyle = '#111111'; ctx.fillText(t, x, y);
+    ctx.restore();
+  }
+  const toJpeg = (canvas) => new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('jpeg'))), 'image/jpeg', .92));
+
+  async function buildPdf(onProgress) {
+    try { await document.fonts.ready; } catch (e) {}
+    const g = geo();
+    const dpi = outDpi(g);
+    const pxW = Math.round(g.pw / 25.4 * dpi), pxH = Math.round(g.ph / 25.4 * dpi);
+    const kx = pxW / g.pw, ky = pxH / g.ph;
+    const canvas = document.createElement('canvas'); canvas.width = pxW; canvas.height = pxH;
+    const ctx = canvas.getContext('2d');
+    const pages = [], n = state.cols * state.rows;
+    for (let r = 0; r < state.rows; r++) for (let c = 0; c < state.cols; c++) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, pxW, pxH);
+      const x0 = c * (g.pw - g.ov), y0 = r * (g.ph - g.ov);
+      ctx.setTransform(kx, 0, 0, ky, -x0 * kx, -y0 * ky);
+      drawImageMM(ctx, g);
+      ctx.setTransform(kx, 0, 0, ky, 0, 0);
+      if (state.marks) drawMarks(ctx, g, r, c);
+      if (state.labels) drawLabel(ctx, g, r, c);
+      const blob = await toJpeg(canvas);
+      pages.push({ bytes: new Uint8Array(await blob.arrayBuffer()), w: pxW, h: pxH });
+      onProgress(pages.length, n);
+    }
+    canvas.width = canvas.height = 1;
+    return makePdf(pages, g.pw, g.ph);
+  }
+
+  // Minimal PDF writer: one full-bleed JPEG per A4 page, printing at actual size by default.
+  function makePdf(pages, pwMM, phMM) {
+    const PT = 72 / 25.4;
+    const W = (pwMM * PT).toFixed(2), H = (phMM * PT).toFixed(2);
+    const enc = new TextEncoder();
+    const parts = [], offsets = [];
+    let pos = 0;
+    const push = (x) => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); pos += b.length; };
+    const obj = (n, body) => { offsets[n] = pos; push(n + ' 0 obj\n' + body + '\nendobj\n'); };
+    push('%PDF-1.4\n');
+    push(new Uint8Array([37, 226, 227, 207, 211, 10]));
+    const n = pages.length;
+    const kids = pages.map((_, i) => (4 + 3 * i) + ' 0 R').join(' ');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /PrintScaling /None >> >>');
+    obj(2, '<< /Type /Pages /Kids [' + kids + '] /Count ' + n + ' >>');
+    obj(3, '<< /Title (A4 Poster) /Producer (A4 Poster) >>');
+    pages.forEach((p, i) => {
+      const pg = 4 + 3 * i, cs = pg + 1, im = pg + 2;
+      obj(pg, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /XObject << /Im0 ' + im + ' 0 R >> >> /Contents ' + cs + ' 0 R >>');
+      const content = 'q\n' + W + ' 0 0 ' + H + ' 0 0 cm\n/Im0 Do\nQ\n';
+      obj(cs, '<< /Length ' + content.length + ' >>\nstream\n' + content + 'endstream');
+      offsets[im] = pos;
+      push(im + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h +
+        ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.bytes.length + ' >>\nstream\n');
+      push(p.bytes);
+      push('\nendstream\nendobj\n');
+    });
+    const count = 3 + 3 * n;
+    const xref = pos;
+    let x = 'xref\n0 ' + (count + 1) + '\n0000000000 65535 f \n';
+    for (let i = 1; i <= count; i++) x += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+    x += 'trailer\n<< /Size ' + (count + 1) + ' /Root 1 0 R /Info 3 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+    push(x);
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+
+  /* ---------- delivery ---------- */
+  // Inside a claude.ai artifact viewer the page asks the viewer to save the file;
+  // anywhere else (GitHub Pages, a local file) it downloads through a plain link.
+  const inViewer = !!(window.claude && typeof window.claude.use === 'function');
+  const dlPromise = inViewer ? window.claude.use('downloads').catch(() => null) : Promise.resolve(undefined);
+
+  function setStatus(msg, kind) { const s = $('#status'); s.textContent = msg || ''; s.className = 'status' + (kind ? ' ' + kind : ''); }
+  const mb = (b) => (b.size / 1048576).toFixed(1) + ' MB';
+  const fileName = () => 'poster-' + state.cols + 'x' + state.rows + '-A4.pdf';
+
+  async function deliver(blob, name) {
+    const dl = await dlPromise;
+    if (dl === undefined) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      setStatus('הקובץ ירד: ' + name + ' (' + mb(blob) + ')', 'good');
+      return;
+    }
+    if (!dl) { setStatus('שמירת קבצים לא זמינה בתצוגה הזו. פתחו את הדף ב-claude.ai כדי להוריד את ה-PDF.', 'bad'); return; }
+    setStatus('הקובץ מוכן (' + mb(blob) + '). אשרו את השמירה בחלון שנפתח.');
+    try {
+      await dl.save({ filename: name, data: blob });
+      setStatus('נשמר: ' + name + ' (' + mb(blob) + ')', 'good');
+    } catch (e) {
+      const code = e && e.code;
+      if (code === 'declined') setStatus('השמירה בוטלה. הקובץ עדיין מוכן, לחיצה נוספת תציע אותו שוב.', 'warn');
+      else if (code === 'rate_limited') setStatus('חלון שמירה כבר פתוח. סגרו אותו ונסו שוב בעוד רגע.', 'warn');
+      else if (code === 'too_large') setStatus('הקובץ גדול מדי לשמירה כאן. בחרו רזולוציה של 150 DPI ונסו שוב.', 'bad');
+      else setStatus('שמירת קבצים לא זמינה בתצוגה הזו. פתחו את הדף ב-claude.ai כדי להוריד את ה-PDF.', 'bad');
+    }
+  }
+
+  let busy = false;
+  $('#make').addEventListener('click', async () => {
+    if (busy || !src) return;
+    busy = true;
+    const btn = $('#make'), bar = $('#progressBar'), prog = $('#progress');
+    btn.disabled = true;
+    try {
+      const key = JSON.stringify([srcId, state]);
+      let blob = key === lastKey ? lastBlob : null;
+      if (!blob) {
+        prog.hidden = false; bar.style.width = '0%';
+        const n = state.cols * state.rows;
+        setStatus('מכין דף 1 מתוך ' + n + '…');
+        blob = await buildPdf((i, total) => {
+          bar.style.width = Math.round(i / total * 100) + '%';
+          if (i < total) setStatus('מכין דף ' + (i + 1) + ' מתוך ' + total + '…');
+        });
+        lastBlob = blob; lastKey = key;
+      }
+      prog.hidden = true;
+      await deliver(blob, fileName());
+    } catch (e) {
+      prog.hidden = true;
+      setStatus('יצירת הקובץ נכשלה, כנראה בגלל זיכרון. נסו רזולוציה של 150 DPI או פחות דפים.', 'bad');
+    } finally {
+      busy = false; btn.disabled = false;
+    }
+  });
+
+  /* ---------- boot ---------- */
+  new ResizeObserver(() => draw()).observe(mat);
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch (e) {}
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+  const sample = makeSample();
+  setSource(sample, sample.width, sample.height, 'sample', true, null);
+})();
+</script>
+</body>
+</html>
